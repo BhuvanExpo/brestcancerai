@@ -18,3 +18,5 @@ Thumbs.db
 *.h5
 
 the final report akshi.pdf
+.vercel
+.env*
