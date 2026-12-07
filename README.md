@@ -1,6 +1,8 @@
 # 🎗️ Production-Ready Breast Cancer Classification Web Application
 ### Transfer Learning (VGG-16) & Grad-CAM Explainability
 
+**Live Project Landing Page:** [https://brestcancerai-gamma.vercel.app](https://brestcancerai-gamma.vercel.app)
+
 An end-to-end medical computer vision application designed to classify histopathological and mammogram scans into **"Benign"** vs. **"Malignant"** with high sensitivity and clinical interpretability using **Grad-CAM (Gradient-weighted Class Activation Mapping)**.
 
 ---
@@ -31,6 +33,8 @@ An end-to-end medical computer vision application designed to classify histopath
 
 ```text
 ├── app.py                      # Production Streamlit diagnostic dashboard
+├── landing.html                # Interactive project landing page (deployed on Vercel)
+├── vercel.json                 # Vercel routing configuration (serves landing.html at /)
 ├── train.py                    # Standalone training script (CPU/GPU/Colab)
 ├── gradcam.py                  # Grad-CAM explainability & OpenCV overlay functions
 ├── model_builder.py            # VGG-16 architecture definition & model initialization

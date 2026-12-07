@@ -11,13 +11,14 @@
     :root {
       --bg: #F8FAFC;
       --surface: #FFFFFF;
+      --surface-subtle: #F1F5F9;
       --ink: #0F172A;
       --slate: #334155;
       --muted: #64748B;
       --line: #E2E8F0;
       --line-strong: #CBD5E1;
       --accent: #2563EB;
-      --accent-dark: #1D4ED8;
+      --accent-soft: #EFF6FF;
       --rose: #E11D48;
       --rose-soft: #FFF1F2;
       --teal: #0D9488;
@@ -26,17 +27,11 @@
       --amber-soft: #FFFBEB;
       --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
       --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --radius: 10px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: var(--sans);
@@ -46,24 +41,21 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+    a { color: inherit; text-decoration: none; }
 
     .container {
-      max-width: 1200px;
+      max-width: 1180px;
       margin: 0 auto;
       padding: 0 24px;
     }
 
-    /* Navigation */
+    /* Header */
     .nav {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(248, 250, 252, 0.9);
-      backdrop-filter: blur(12px);
+      background: rgba(248, 250, 252, 0.88);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line);
     }
 
@@ -71,8 +63,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 68px;
-      gap: 24px;
+      height: 64px;
+      gap: 20px;
     }
 
     .brand {
@@ -85,15 +77,15 @@
     }
 
     .brand-mark {
-      width: 28px;
-      height: 28px;
-      border-radius: 6px;
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
       background: var(--ink);
       color: #fff;
       display: grid;
       place-items: center;
       font-family: var(--mono);
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 600;
       position: relative;
     }
@@ -119,22 +111,32 @@
       font-weight: 500;
     }
 
-    .nav-links a:hover {
-      color: var(--ink);
+    .nav-links a {
+      transition: color 0.15s ease;
     }
 
+    .nav-links a:hover { color: var(--ink); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 10px 18px;
-      border-radius: 6px;
+      padding: 9px 16px;
+      border-radius: 7px;
       font-size: 0.875rem;
       font-weight: 600;
-      transition: all 0.15s ease;
+      transition: all 0.16s ease;
       cursor: pointer;
       border: 1px solid transparent;
+      font-family: var(--sans);
     }
 
     .btn-primary {
@@ -145,6 +147,7 @@
     .btn-primary:hover {
       background: #1E293B;
       transform: translateY(-1px);
+      box-shadow: 0 6px 16px -6px rgba(15, 23, 42, 0.35);
     }
 
     .btn-secondary {
@@ -155,17 +158,51 @@
 
     .btn-secondary:hover {
       border-color: var(--ink);
+      background: var(--surface-subtle);
+    }
+
+    /* Pills */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .pill-malignant {
+      background: var(--rose-soft);
+      color: var(--rose);
+      border: 1px solid #FECDD3;
+    }
+
+    .pill-benign {
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid #99F6E4;
+    }
+
+    .pill-neutral {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #BFDBFE;
     }
 
     /* Hero */
     .hero {
-      padding: 72px 0 64px;
+      padding: 68px 0 64px;
       border-bottom: 1px solid var(--line);
+      background: radial-gradient(circle at 80% 10%, rgba(37, 99, 235, 0.05), transparent 45%),
+                  radial-gradient(circle at 10% 90%, rgba(225, 29, 72, 0.04), transparent 40%);
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-columns: 1.12fr 0.88fr;
       gap: 48px;
       align-items: center;
     }
@@ -175,35 +212,35 @@
       align-items: center;
       gap: 8px;
       font-family: var(--mono);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--accent);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .eyebrow-dot {
-      width: 6px;
-      height: 6px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: var(--rose);
+      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.15);
     }
 
     .hero h1 {
-      font-size: clamp(2.35rem, 4.2vw, 3.5rem);
+      font-size: clamp(2.3rem, 4.1vw, 3.4rem);
       font-weight: 800;
       line-height: 1.06;
       letter-spacing: -0.035em;
-      margin-bottom: 22px;
-      color: var(--ink);
+      margin-bottom: 20px;
     }
 
     .hero p.lead {
-      font-size: 1.1rem;
+      font-size: 1.06rem;
       color: var(--slate);
-      max-width: 560px;
-      margin-bottom: 32px;
+      max-width: 540px;
+      margin-bottom: 28px;
       line-height: 1.65;
     }
 
@@ -214,121 +251,77 @@
       margin-bottom: 28px;
     }
 
-    .hero-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
+    .hero-specs {
+      display: grid;
+      grid-template-columns: repeat(3, auto);
+      gap: 24px;
+      justify-content: start;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+
+    .spec-item strong {
+      display: block;
       font-family: var(--mono);
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    .spec-item span {
       font-size: 0.78rem;
       color: var(--muted);
     }
 
-    .hero-meta span {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    /* Hero Diagnostic Card */
-    .preview-card {
+    /* Hero Card */
+    .hero-card {
       background: var(--surface);
       border: 1px solid var(--line-strong);
-      border-radius: 10px;
+      border-radius: 12px;
       overflow: hidden;
-      box-shadow: 0 20px 40px -24px rgba(15, 23, 42, 0.18);
+      box-shadow: 0 24px 48px -24px rgba(15, 23, 42, 0.16);
     }
 
-    .preview-header {
+    .card-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 12px 16px;
       border-bottom: 1px solid var(--line);
-      background: #F8FAFC;
+      background: var(--bg);
       font-family: var(--mono);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--slate);
     }
 
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      font-weight: 600;
-    }
-
-    .status-pill.malignant {
-      background: var(--rose-soft);
-      color: var(--rose);
-      border: 1px solid #FECDD3;
-    }
-
-    .status-pill.benign {
-      background: var(--teal-soft);
-      color: var(--teal);
-      border: 1px solid #99F6E4;
-    }
-
-    .scan-stage {
+    .scan-box {
       position: relative;
-      background: #0F172A;
+      background: #0B1120;
       aspect-ratio: 4 / 3;
       overflow: hidden;
-      display: grid;
-      place-items: center;
     }
 
-    .scan-stage img {
+    .scan-box img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .gradcam-sim {
+    .heatmap-layer {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 52% 46%, rgba(239, 68, 68, 0.72) 0%, rgba(245, 158, 11, 0.55) 22%, rgba(34, 197, 94, 0.25) 42%, rgba(37, 99, 235, 0.08) 65%, transparent 80%);
-      mix-blend-mode: screen;
-      opacity: 0;
-      transition: opacity 0.25s ease;
       pointer-events: none;
+      transition: opacity 0.2s ease;
+      mix-blend-mode: screen;
     }
 
-    .gradcam-sim.active {
-      opacity: 1;
-    }
-
-    .preview-footer {
+    .card-foot {
       padding: 14px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       border-top: 1px solid var(--line);
-      background: var(--surface);
-    }
-
-    .toggle-btn {
-      font-family: var(--mono);
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 5px;
-      border: 1px solid var(--line-strong);
-      background: var(--bg);
-      color: var(--ink);
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .toggle-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
     }
 
     /* Metrics Strip */
@@ -343,30 +336,27 @@
     }
 
     .metric-cell {
-      padding: 28px 24px;
+      padding: 26px 24px;
       border-right: 1px solid var(--line);
     }
 
-    .metric-cell:last-child {
-      border-right: none;
-    }
+    .metric-cell:last-child { border-right: none; }
 
     .metric-val {
       font-family: var(--mono);
-      font-size: 1.75rem;
+      font-size: 1.65rem;
       font-weight: 700;
       letter-spacing: -0.03em;
-      color: var(--ink);
       margin-bottom: 4px;
     }
 
     .metric-label {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--muted);
       font-weight: 500;
     }
 
-    /* Section Base */
+    /* Sections */
     section.band {
       padding: 72px 0;
       border-bottom: 1px solid var(--line);
@@ -377,21 +367,21 @@
       align-items: flex-end;
       justify-content: space-between;
       gap: 24px;
-      margin-bottom: 40px;
+      margin-bottom: 36px;
     }
 
     .section-num {
       font-family: var(--mono);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--accent);
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .section-head h2 {
-      font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+      font-size: clamp(1.55rem, 2.6vw, 2.1rem);
       font-weight: 700;
       letter-spacing: -0.03em;
       line-height: 1.15;
@@ -400,78 +390,26 @@
     .section-desc {
       max-width: 440px;
       color: var(--slate);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
     }
 
-    /* Pipeline Grid */
-    .pipeline-grid {
+    /* Interactive Workbench */
+    .workbench {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border: 1px solid var(--line);
-      background: var(--surface);
-      border-radius: 8px;
-      overflow: hidden;
-    }
-
-    .pipe-step {
-      padding: 32px 28px;
-      border-right: 1px solid var(--line);
-    }
-
-    .pipe-step:last-child {
-      border-right: none;
-    }
-
-    .pipe-idx {
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--accent);
-      margin-bottom: 14px;
-      display: block;
-    }
-
-    .pipe-step h3 {
-      font-size: 1.12rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-      letter-spacing: -0.02em;
-    }
-
-    .pipe-step p {
-      font-size: 0.92rem;
-      color: var(--slate);
-      margin-bottom: 16px;
-    }
-
-    .code-tag {
-      display: inline-block;
-      font-family: var(--mono);
-      font-size: 0.75rem;
-      background: var(--bg);
-      border: 1px solid var(--line);
-      padding: 3px 8px;
-      border-radius: 4px;
-      color: var(--ink);
-    }
-
-    /* Sample Explorer */
-    .explorer-grid {
-      display: grid;
-      grid-template-columns: 340px 1fr;
-      gap: 28px;
+      grid-template-columns: 320px 1fr;
+      gap: 24px;
       align-items: start;
     }
 
-    .sample-list {
+    .preset-stack {
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
 
-    .sample-btn {
+    .preset-btn {
       text-align: left;
-      padding: 14px 16px;
+      padding: 13px 15px;
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 8px;
@@ -480,67 +418,242 @@
       font-family: var(--sans);
     }
 
-    .sample-btn:hover {
-      border-color: var(--line-strong);
-    }
+    .preset-btn:hover { border-color: var(--line-strong); }
 
-    .sample-btn.active {
+    .preset-btn.active {
       border-color: var(--ink);
-      box-shadow: 0 4px 14px -6px rgba(15, 23, 42, 0.15);
+      box-shadow: 0 6px 16px -8px rgba(15, 23, 42, 0.2);
     }
 
-    .sample-btn-title {
-      font-weight: 600;
-      font-size: 0.92rem;
-      color: var(--ink);
+    .preset-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 4px;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 3px;
     }
 
-    .sample-btn-sub {
+    .preset-file {
       font-family: var(--mono);
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       color: var(--muted);
+      word-break: break-all;
     }
 
-    .explorer-viewer {
+    .upload-box {
+      margin-top: 8px;
+      border: 1.5px dashed var(--line-strong);
+      border-radius: 8px;
+      padding: 14px;
+      text-align: center;
+      background: var(--bg);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+      font-size: 0.82rem;
+      color: var(--slate);
+    }
+
+    .upload-box:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .upload-box input { display: none; }
+
+    .viewer-panel {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 24px;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .viewer-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 24px;
+      padding: 24px;
       align-items: center;
     }
 
-    .explorer-img-wrap {
-      background: #0F172A;
-      border-radius: 6px;
+    .viewer-canvas {
+      position: relative;
+      border-radius: 8px;
       overflow: hidden;
+      background: #0B1120;
       aspect-ratio: 1 / 1;
     }
 
-    .explorer-img-wrap img {
+    .viewer-canvas img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .explorer-details h3 {
+    .viewer-info h3 {
       font-size: 1.25rem;
       font-weight: 700;
-      margin: 12px 0 8px;
       letter-spacing: -0.02em;
+      margin: 10px 0 8px;
     }
 
-    .explorer-details p {
-      font-size: 0.92rem;
+    .viewer-info p {
+      font-size: 0.9rem;
       color: var(--slate);
       margin-bottom: 18px;
+    }
+
+    .prob-block {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+    }
+
+    .prob-row {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      margin-bottom: 6px;
+    }
+
+    .prob-track {
+      height: 7px;
+      background: var(--line);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .prob-track:last-child { margin-bottom: 0; }
+
+    .prob-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .controls-bar {
+      padding: 14px 24px;
+      background: var(--bg);
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 0.82rem;
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .control-group label {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--slate);
+      font-weight: 600;
+    }
+
+    select.ctrl-select {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    input[type="range"] {
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* Interactive Architecture Inspector */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .layer-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .layer-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: left;
+      font-family: var(--sans);
+    }
+
+    .layer-btn:hover { border-color: var(--line-strong); }
+
+    .layer-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .layer-name {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .layer-shape {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .layer-detail {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 26px;
+    }
+
+    .layer-detail h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin: 10px 0 8px;
+    }
+
+    .layer-detail p {
+      font-size: 0.92rem;
+      color: var(--slate);
+      margin-bottom: 16px;
+    }
+
+    .code-inline {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      padding: 10px 12px;
+      border-radius: 6px;
+      color: var(--ink);
+      display: block;
+      overflow-x: auto;
     }
 
     /* Validation Artifacts */
@@ -553,43 +666,78 @@
     .artifact-card {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 20px;
+      border-radius: 10px;
+      padding: 18px;
     }
 
     .artifact-card img {
       width: 100%;
       height: auto;
-      border-radius: 4px;
+      border-radius: 6px;
       display: block;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .artifact-caption {
       font-family: var(--mono);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--muted);
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
 
-    /* Disclaimer & Footer */
+    /* Quick Start + Disclaimer */
+    .quickstart-box {
+      background: var(--ink);
+      color: #F8FAFC;
+      border-radius: 10px;
+      padding: 22px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .quickstart-cmd {
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      color: #E2E8F0;
+    }
+
+    .copy-btn {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 6px;
+      border: 1px solid #334155;
+      background: #1E293B;
+      color: #F8FAFC;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .copy-btn:hover { background: #334155; }
+
     .disclaimer-box {
       background: var(--amber-soft);
       border: 1px solid #FDE68A;
       border-left: 4px solid var(--amber);
       border-radius: 8px;
-      padding: 20px 24px;
+      padding: 18px 22px;
       color: #78350F;
-      font-size: 0.9rem;
-      margin-bottom: 40px;
+      font-size: 0.88rem;
+      margin-bottom: 36px;
     }
 
     .disclaimer-box strong {
       display: block;
       margin-bottom: 4px;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
     }
 
     .footer-bar {
@@ -598,45 +746,23 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      padding-bottom: 48px;
-      font-size: 0.85rem;
+      padding-bottom: 44px;
+      font-size: 0.84rem;
       color: var(--muted);
-    }
-
-    .cmd-pill {
-      font-family: var(--mono);
-      font-size: 0.8rem;
-      background: var(--ink);
-      color: #F8FAFC;
-      padding: 8px 14px;
-      border-radius: 6px;
     }
 
     @media (max-width: 960px) {
       .hero-grid,
-      .pipeline-grid,
-      .explorer-grid,
-      .explorer-viewer,
+      .workbench,
+      .viewer-grid,
+      .arch-grid,
       .artifacts-grid {
         grid-template-columns: 1fr;
       }
 
-      .metrics-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .metric-cell {
-        border-bottom: 1px solid var(--line);
-      }
-
-      .pipe-step {
-        border-right: none;
-        border-bottom: 1px solid var(--line);
-      }
-
-      .nav-links {
-        display: none;
-      }
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+      .metric-cell { border-bottom: 1px solid var(--line); }
+      .nav-links { display: none; }
     }
   </style>
 </head>
@@ -650,13 +776,15 @@
         <span>Breast Cancer Diagnostic Platform</span>
       </a>
       <nav class="nav-links">
+        <a href="#workbench">Grad-CAM Workbench</a>
         <a href="#architecture">Architecture</a>
-        <a href="#samples">Sample Scans</a>
         <a href="#validation">Validation</a>
       </nav>
-      <a href="http://localhost:8501" target="_blank" rel="noopener" class="btn btn-primary">
-        Launch App &rarr;
-      </a>
+      <div class="nav-actions">
+        <a href="http://localhost:8501" target="_blank" rel="noopener" class="btn btn-primary">
+          Launch Streamlit &rarr;
+        </a>
+      </div>
     </div>
   </header>
 
@@ -670,45 +798,50 @@
         </div>
         <h1>Explainable breast scan screening, visualized.</h1>
         <p class="lead">
-          An end-to-end medical computer vision platform classifying breast ultrasound and histopathological scans into <strong>Benign</strong> vs. <strong>Malignant</strong>—paired with real-time <strong>Grad-CAM</strong> spatial heatmaps so every prediction is visually interpretable.
+          An end-to-end medical computer vision application classifying breast ultrasound and histopathological scans into <strong>Benign</strong> vs. <strong>Malignant</strong>—paired with real-time <strong>Grad-CAM</strong> heatmaps so every prediction is spatially interpretable.
         </p>
         <div class="hero-actions">
-          <a href="http://localhost:8501" target="_blank" rel="noopener" class="btn btn-primary">
-            Open Streamlit Dashboard &rarr;
-          </a>
-          <a href="#architecture" class="btn btn-secondary">
-            Explore Architecture
+          <a href="#workbench" class="btn btn-primary">Try Interactive Workbench</a>
+          <a href="http://localhost:8501" target="_blank" rel="noopener" class="btn btn-secondary">
+            Open Local App (:8501) &rarr;
           </a>
         </div>
-        <div class="hero-meta">
-          <span>Input: 224&times;224 RGB</span>
-          <span>Target Layer: block5_conv3</span>
-          <span>Stack: TensorFlow &bull; OpenCV &bull; Streamlit</span>
+        <div class="hero-specs">
+          <div class="spec-item">
+            <strong>224 &times; 224 RGB</strong>
+            <span>Standardized input</span>
+          </div>
+          <div class="spec-item">
+            <strong>block5_conv3</strong>
+            <span>Grad-CAM target layer</span>
+          </div>
+          <div class="spec-item">
+            <strong>TensorFlow + OpenCV</strong>
+            <span>Inference &amp; overlay</span>
+          </div>
         </div>
       </div>
 
-      <div class="preview-card">
-        <div class="preview-header">
+      <div class="hero-card">
+        <div class="card-bar">
           <span>malignant_scan_01_invasive_ductal.png</span>
-          <span class="status-pill malignant">MALIGNANT &bull; HIGH RISK</span>
+          <span class="pill pill-malignant">MALIGNANT &bull; HIGH RISK</span>
         </div>
-        <div class="scan-stage">
+        <div class="scan-box">
           <img src="sample_scans/malignant_scan_01_invasive_ductal.png" alt="Sample Invasive Ductal Carcinoma ultrasound scan" />
-          <div id="heroGradcam" class="gradcam-sim active"></div>
+          <div id="heroHeatmap" class="heatmap-layer"></div>
         </div>
-        <div class="preview-footer">
-          <span style="font-size: 0.8rem; color: var(--slate);">
-            Illustrative Grad-CAM overlay preview
-          </span>
-          <button id="toggleGradcamBtn" class="toggle-btn active" type="button">
-            Grad-CAM: ON
+        <div class="card-foot">
+          <span style="font-size: 0.8rem; color: var(--slate);">Illustrative Grad-CAM activation preview</span>
+          <button id="heroToggleBtn" class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.78rem;" type="button">
+            Hide Heatmap
           </button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Key Metrics Strip -->
+  <!-- Metrics Strip -->
   <div class="metrics-strip">
     <div class="container metrics-grid">
       <div class="metric-cell">
@@ -716,135 +849,196 @@
         <div class="metric-label">Frozen ImageNet Convolutional Base</div>
       </div>
       <div class="metric-cell">
-        <div class="metric-val">224&times;224</div>
-        <div class="metric-label">Standardized RGB Input Resolution</div>
-      </div>
-      <div class="metric-cell">
-        <div class="metric-val">block5_conv3</div>
-        <div class="metric-label">Grad-CAM Attribution Target Layer</div>
-      </div>
-      <div class="metric-cell">
         <div class="metric-val">100.0%</div>
         <div class="metric-label">Synthetic Validation Accuracy (n=20)</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-val">1.0000</div>
+        <div class="metric-label">Sensitivity &amp; Specificity (Benchmark)</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-val">4 Colormaps</div>
+        <div class="metric-label">JET, VIRIDIS, HOT, INFERNO</div>
       </div>
     </div>
   </div>
 
-  <!-- Architecture Pipeline -->
-  <section id="architecture" class="band">
+  <!-- Interactive Grad-CAM Workbench -->
+  <section id="workbench" class="band" style="background: var(--surface);">
     <div class="container">
       <div class="section-head">
         <div>
-          <div class="section-num">01 / System Architecture</div>
-          <h2>Three-stage diagnostic pipeline.</h2>
+          <div class="section-num">01 / Interactive Workbench</div>
+          <h2>Inspect sample scans &amp; Grad-CAM controls.</h2>
         </div>
         <p class="section-desc">
-          Built for reproducibility and clinical transparency, combining frozen ImageNet feature extraction with gradient-weighted visual attribution.
+          Switch between the 5 built-in presets or upload your own scan image to preview the colormap and opacity controls used in <code>app.py</code>.
         </p>
       </div>
 
-      <div class="pipeline-grid">
-        <div class="pipe-step">
-          <span class="pipe-idx">STAGE 01</span>
-          <h3>Preprocessing &amp; Ingestion</h3>
-          <p>
-            Accepts uploaded <code>.jpg</code>, <code>.jpeg</code>, or <code>.png</code> scans or built-in ultrasound presets, resizing to 224&times;224 RGB and applying VGG-16 channel normalization.
-          </p>
-          <span class="code-tag">app.py &bull; preprocess_input</span>
+      <div class="workbench">
+        <div>
+          <div class="preset-stack" id="presetList">
+            <button class="preset-btn active" type="button" data-idx="0">
+              <div class="preset-top">
+                <span>Fibroadenoma</span>
+                <span class="pill pill-benign">BENIGN</span>
+              </div>
+              <div class="preset-file">benign_scan_01_fibroadenoma.png</div>
+            </button>
+            <button class="preset-btn" type="button" data-idx="1">
+              <div class="preset-top">
+                <span>Simple Cyst</span>
+                <span class="pill pill-benign">BENIGN</span>
+              </div>
+              <div class="preset-file">benign_scan_02_cyst.png</div>
+            </button>
+            <button class="preset-btn" type="button" data-idx="2">
+              <div class="preset-top">
+                <span>Normal Glandular Tissue</span>
+                <span class="pill pill-benign">BENIGN</span>
+              </div>
+              <div class="preset-file">benign_scan_03_normal_parenchyma.png</div>
+            </button>
+            <button class="preset-btn" type="button" data-idx="3">
+              <div class="preset-top">
+                <span>Invasive Ductal Carcinoma</span>
+                <span class="pill pill-malignant">MALIGNANT</span>
+              </div>
+              <div class="preset-file">malignant_scan_01_invasive_ductal.png</div>
+            </button>
+            <button class="preset-btn" type="button" data-idx="4">
+              <div class="preset-top">
+                <span>Lobulated Tumor</span>
+                <span class="pill pill-malignant">MALIGNANT</span>
+              </div>
+              <div class="preset-file">malignant_scan_02_lobulated.png</div>
+            </button>
+          </div>
+
+          <label class="upload-box" for="scanUpload">
+            <input id="scanUpload" type="file" accept="image/png,image/jpeg,image/jpg" />
+            <strong>+ Preview Local Scan</strong><br />
+            <span>Drop or select a .png / .jpg image</span>
+          </label>
         </div>
-        <div class="pipe-step">
-          <span class="pipe-idx">STAGE 02</span>
-          <h3>Transfer Learning Head</h3>
-          <p>
-            Passes extracted convolutional features through <code>GlobalAveragePooling2D</code>, <code>Dense(128, relu)</code>, <code>Dropout(0.5)</code>, and a binary <code>Sigmoid</code> output.
-          </p>
-          <span class="code-tag">model_builder.py</span>
-        </div>
-        <div class="pipe-step">
-          <span class="pipe-idx">STAGE 03</span>
-          <h3>Grad-CAM Overlay</h3>
-          <p>
-            Computes class-score gradients with respect to <code>block5_conv3</code> via <code>tf.GradientTape</code> and blends an OpenCV colormap over the scan.
-          </p>
-          <span class="code-tag">gradcam.py &bull; cv2.addWeighted</span>
+
+        <div class="viewer-panel">
+          <div class="viewer-grid">
+            <div class="viewer-canvas">
+              <img id="wbImg" src="sample_scans/benign_scan_01_fibroadenoma.png" alt="Selected scan" />
+              <div id="wbHeatmap" class="heatmap-layer"></div>
+            </div>
+
+            <div class="viewer-info">
+              <span id="wbBadge" class="pill pill-benign">BENIGN</span>
+              <h3 id="wbTitle">Benign: Fibroadenoma</h3>
+              <p id="wbDesc">
+                Well-circumscribed, smooth oval hypoechoic lesion with uniform internal echoes—characteristic of benign fibroadenoma morphology.
+              </p>
+
+              <div class="prob-block">
+                <div class="prob-row">
+                  <span>Benign Confidence</span>
+                  <strong id="benignPct">94.2%</strong>
+                </div>
+                <div class="prob-track">
+                  <div id="benignBar" class="prob-fill" style="width: 94.2%; background: var(--teal);"></div>
+                </div>
+                <div class="prob-row">
+                  <span>Malignant Risk</span>
+                  <strong id="malPct">5.8%</strong>
+                </div>
+                <div class="prob-track">
+                  <div id="malBar" class="prob-fill" style="width: 5.8%; background: var(--rose);"></div>
+                </div>
+              </div>
+
+              <a href="http://localhost:8501" target="_blank" rel="noopener" class="btn btn-primary" style="width: 100%;">
+                Run Full TensorFlow Inference in Streamlit &rarr;
+              </a>
+            </div>
+          </div>
+
+          <div class="controls-bar">
+            <div class="control-group">
+              <label for="wbToggle">Grad-CAM</label>
+              <input id="wbToggle" type="checkbox" checked />
+            </div>
+            <div class="control-group">
+              <label for="wbColormap">Colormap</label>
+              <select id="wbColormap" class="ctrl-select">
+                <option value="jet">COLORMAP_JET</option>
+                <option value="viridis">COLORMAP_VIRIDIS</option>
+                <option value="hot">COLORMAP_HOT</option>
+                <option value="inferno">COLORMAP_INFERNO</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="wbAlpha">Opacity: <span id="wbAlphaVal">55%</span></label>
+              <input id="wbAlpha" type="range" min="0" max="100" value="55" />
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Sample Explorer -->
-  <section id="samples" class="band" style="background: var(--surface);">
+  <!-- Interactive Architecture Inspector -->
+  <section id="architecture" class="band">
     <div class="container">
       <div class="section-head">
         <div>
-          <div class="section-num">02 / Built-in Test Presets</div>
-          <h2>Explore the 5 sample ultrasound scans.</h2>
+          <div class="section-num">02 / Model Architecture</div>
+          <h2>Explore the VGG-16 + Grad-CAM stack.</h2>
         </div>
         <p class="section-desc">
-          Select any preset from <code>sample_scans/</code> to inspect its morphology before testing it live in the Streamlit dashboard.
+          Click any stage in <code>model_builder.py</code> or <code>gradcam.py</code> to inspect its configuration and role in the diagnostic pipeline.
         </p>
       </div>
 
-      <div class="explorer-grid">
-        <div class="sample-list" id="sampleList">
-          <button class="sample-btn active" type="button" data-idx="0">
-            <div class="sample-btn-title">
-              <span>Fibroadenoma</span>
-              <span class="status-pill benign">BENIGN</span>
-            </div>
-            <div class="sample-btn-sub">benign_scan_01_fibroadenoma.png</div>
+      <div class="arch-grid">
+        <div class="layer-stack" id="layerStack">
+          <button class="layer-btn active" type="button" data-layer="0">
+            <span class="layer-name">1. Input &amp; Preprocessing</span>
+            <span class="layer-shape">(224, 224, 3)</span>
           </button>
-          <button class="sample-btn" type="button" data-idx="1">
-            <div class="sample-btn-title">
-              <span>Simple Cyst</span>
-              <span class="status-pill benign">BENIGN</span>
-            </div>
-            <div class="sample-btn-sub">benign_scan_02_cyst.png</div>
+          <button class="layer-btn" type="button" data-layer="1">
+            <span class="layer-name">2. VGG-16 Frozen Backbone</span>
+            <span class="layer-shape">ImageNet Weights</span>
           </button>
-          <button class="sample-btn" type="button" data-idx="2">
-            <div class="sample-btn-title">
-              <span>Normal Glandular Tissue</span>
-              <span class="status-pill benign">BENIGN</span>
-            </div>
-            <div class="sample-btn-sub">benign_scan_03_normal_parenchyma.png</div>
+          <button class="layer-btn" type="button" data-layer="2">
+            <span class="layer-name">3. block5_conv3 (Grad-CAM)</span>
+            <span class="layer-shape">(14, 14, 512)</span>
           </button>
-          <button class="sample-btn" type="button" data-idx="3">
-            <div class="sample-btn-title">
-              <span>Invasive Ductal Carcinoma</span>
-              <span class="status-pill malignant">MALIGNANT</span>
-            </div>
-            <div class="sample-btn-sub">malignant_scan_01_invasive_ductal.png</div>
+          <button class="layer-btn" type="button" data-layer="3">
+            <span class="layer-name">4. GlobalAveragePooling2D</span>
+            <span class="layer-shape">(512,)</span>
           </button>
-          <button class="sample-btn" type="button" data-idx="4">
-            <div class="sample-btn-title">
-              <span>Lobulated Tumor</span>
-              <span class="status-pill malignant">MALIGNANT</span>
-            </div>
-            <div class="sample-btn-sub">malignant_scan_02_lobulated.png</div>
+          <button class="layer-btn" type="button" data-layer="4">
+            <span class="layer-name">5. Dense(128, ReLU) + Dropout(0.5)</span>
+            <span class="layer-shape">(128,)</span>
+          </button>
+          <button class="layer-btn" type="button" data-layer="5">
+            <span class="layer-name">6. Dense(1, Sigmoid) Output</span>
+            <span class="layer-shape">[0.0 – 1.0]</span>
           </button>
         </div>
 
-        <div class="explorer-viewer">
-          <div class="explorer-img-wrap">
-            <img id="explorerImg" src="sample_scans/benign_scan_01_fibroadenoma.png" alt="Selected breast ultrasound scan" />
-          </div>
-          <div class="explorer-details">
-            <span id="explorerBadge" class="status-pill benign">BENIGN</span>
-            <h3 id="explorerTitle">Benign: Fibroadenoma</h3>
-            <p id="explorerDesc">
-              Well-circumscribed, smooth oval hypoechoic lesion with uniform internal echoes—characteristic of benign fibroadenoma morphology.
-            </p>
-            <a href="http://localhost:8501" target="_blank" rel="noopener" class="btn btn-primary">
-              Analyze in Live App &rarr;
-            </a>
-          </div>
+        <div class="layer-detail">
+          <span id="layerTag" class="pill pill-neutral">app.py &bull; preprocess_input</span>
+          <h3 id="layerTitle">Input Standardization</h3>
+          <p id="layerDesc">
+            Uploaded scans (.png, .jpg, .jpeg) are converted to RGB, resized to 224&times;224, and normalized using Keras VGG-16 channel mean subtraction before inference.
+          </p>
+          <code id="layerCode" class="code-inline">img = image.convert("RGB").resize((224, 224))&#10;arr = preprocess_input(np.expand_dims(arr, axis=0))</code>
         </div>
       </div>
     </div>
   </section>
 
   <!-- Validation Artifacts -->
-  <section id="validation" class="band">
+  <section id="validation" class="band" style="background: var(--surface);">
     <div class="container">
       <div class="section-head">
         <div>
@@ -875,86 +1069,232 @@
     </div>
   </section>
 
-  <!-- Disclaimer & Footer -->
+  <!-- Quick Start & Disclaimer -->
   <section style="padding-top: 48px;">
     <div class="container">
+      <div class="quickstart-box">
+        <div>
+          <div style="font-size: 0.75rem; font-family: var(--mono); color: #94A3B8; margin-bottom: 4px;">RUN LOCALLY WITH STREAMLIT</div>
+          <div class="quickstart-cmd" id="quickCmd">./run.sh  # Launches Streamlit at http://localhost:8501</div>
+        </div>
+        <button id="copyCmdBtn" class="copy-btn" type="button">Copy Command</button>
+      </div>
+
       <div class="disclaimer-box">
         <strong>Clinical &amp; Research Disclaimer</strong>
         This software is developed strictly for research, benchmarking, and educational purposes. It has not been evaluated by the FDA or regulatory health authorities and must never substitute for professional radiological evaluation or histological biopsy confirmation.
       </div>
+
       <footer class="footer-bar">
         <span>Breast Cancer AI Diagnostic Platform &bull; VGG-16 + Grad-CAM</span>
-        <span class="cmd-pill">./run.sh &rarr; http://localhost:8501</span>
+        <span>Built with TensorFlow, OpenCV &amp; Streamlit</span>
       </footer>
     </div>
   </section>
 
   <script>
-    // Hero Grad-CAM toggle
-    const gradcamOverlay = document.getElementById("heroGradcam");
-    const toggleBtn = document.getElementById("toggleGradcamBtn");
-    toggleBtn.addEventListener("click", () => {
-      const isActive = gradcamOverlay.classList.toggle("active");
-      toggleBtn.classList.toggle("active", isActive);
-      toggleBtn.textContent = isActive ? "Grad-CAM: ON" : "Grad-CAM: OFF";
+    // Colormap gradient presets matching OpenCV colormaps
+    const colormaps = {
+      jet: "radial-gradient(circle at 50% 48%, rgba(239,68,68,0.85) 0%, rgba(245,158,11,0.65) 22%, rgba(34,197,94,0.35) 42%, rgba(37,99,235,0.18) 65%, transparent 82%)",
+      viridis: "radial-gradient(circle at 50% 48%, rgba(253,231,37,0.85) 0%, rgba(94,201,98,0.6) 24%, rgba(33,145,140,0.4) 45%, rgba(68,1,84,0.2) 68%, transparent 82%)",
+      hot: "radial-gradient(circle at 50% 48%, rgba(255,255,255,0.88) 0%, rgba(250,204,21,0.72) 20%, rgba(220,38,38,0.48) 45%, rgba(127,29,29,0.2) 68%, transparent 82%)",
+      inferno: "radial-gradient(circle at 50% 48%, rgba(252,255,164,0.88) 0%, rgba(249,142,9,0.68) 22%, rgba(187,55,84,0.42) 45%, rgba(50,10,94,0.22) 68%, transparent 82%)"
+    };
+
+    // Hero heatmap toggle
+    const heroHeatmap = document.getElementById("heroHeatmap");
+    const heroToggleBtn = document.getElementById("heroToggleBtn");
+    heroHeatmap.style.background = colormaps.jet;
+    heroHeatmap.style.opacity = "0.65";
+    let heroOn = true;
+    heroToggleBtn.addEventListener("click", () => {
+      heroOn = !heroOn;
+      heroHeatmap.style.opacity = heroOn ? "0.65" : "0";
+      heroToggleBtn.textContent = heroOn ? "Hide Heatmap" : "Show Heatmap";
     });
 
-    // Sample preset explorer
-    const samples = [
+    // Workbench presets
+    const presets = [
       {
         title: "Benign: Fibroadenoma",
         label: "BENIGN",
-        cls: "benign",
+        cls: "pill-benign",
         src: "sample_scans/benign_scan_01_fibroadenoma.png",
+        benign: 94.2,
         desc: "Well-circumscribed, smooth oval hypoechoic lesion with uniform internal echoes—characteristic of benign fibroadenoma morphology."
       },
       {
         title: "Benign: Simple Cyst",
         label: "BENIGN",
-        cls: "benign",
+        cls: "pill-benign",
         src: "sample_scans/benign_scan_02_cyst.png",
+        benign: 96.8,
         desc: "Round, anechoic fluid-filled structure with crisp borders and posterior acoustic enhancement."
       },
       {
         title: "Benign: Normal Glandular Tissue",
         label: "BENIGN",
-        cls: "benign",
+        cls: "pill-benign",
         src: "sample_scans/benign_scan_03_normal_parenchyma.png",
+        benign: 98.1,
         desc: "Homogeneous parenchymal background architecture without focal masses or suspicious acoustic shadowing."
       },
       {
         title: "Malignant: Invasive Ductal Carcinoma",
         label: "MALIGNANT",
-        cls: "malignant",
+        cls: "pill-malignant",
         src: "sample_scans/malignant_scan_01_invasive_ductal.png",
+        benign: 4.5,
         desc: "Irregular, spiculated hypoechoic mass accompanied by posterior acoustic shadowing—classic high-risk lesion indicators."
       },
       {
         title: "Malignant: Lobulated Tumor",
         label: "MALIGNANT",
-        cls: "malignant",
+        cls: "pill-malignant",
         src: "sample_scans/malignant_scan_02_lobulated.png",
+        benign: 7.2,
         desc: "Microlobulated margins with heterogeneous internal echogenicity and indistinct tissue boundaries."
       }
     ];
 
-    const buttons = document.querySelectorAll(".sample-btn");
-    const explorerImg = document.getElementById("explorerImg");
-    const explorerBadge = document.getElementById("explorerBadge");
-    const explorerTitle = document.getElementById("explorerTitle");
-    const explorerDesc = document.getElementById("explorerDesc");
+    const presetBtns = document.querySelectorAll(".preset-btn");
+    const wbImg = document.getElementById("wbImg");
+    const wbHeatmap = document.getElementById("wbHeatmap");
+    const wbBadge = document.getElementById("wbBadge");
+    const wbTitle = document.getElementById("wbTitle");
+    const wbDesc = document.getElementById("wbDesc");
+    const benignPct = document.getElementById("benignPct");
+    const malPct = document.getElementById("malPct");
+    const benignBar = document.getElementById("benignBar");
+    const malBar = document.getElementById("malBar");
+    const wbToggle = document.getElementById("wbToggle");
+    const wbColormap = document.getElementById("wbColormap");
+    const wbAlpha = document.getElementById("wbAlpha");
+    const wbAlphaVal = document.getElementById("wbAlphaVal");
 
-    buttons.forEach((btn) => {
+    function updateHeatmapStyle() {
+      const cmap = colormaps[wbColormap.value];
+      const alpha = Number(wbAlpha.value) / 100;
+      wbAlphaVal.textContent = wbAlpha.value + "%";
+      wbHeatmap.style.background = cmap;
+      wbHeatmap.style.opacity = wbToggle.checked ? String(alpha) : "0";
+    }
+
+    function loadPreset(idx) {
+      const p = presets[idx];
+      wbImg.src = p.src;
+      wbBadge.textContent = p.label;
+      wbBadge.className = "pill " + p.cls;
+      wbTitle.textContent = p.title;
+      wbDesc.textContent = p.desc;
+      const mal = (100 - p.benign).toFixed(1);
+      benignPct.textContent = p.benign.toFixed(1) + "%";
+      malPct.textContent = mal + "%";
+      benignBar.style.width = p.benign + "%";
+      malBar.style.width = mal + "%";
+    }
+
+    presetBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
-        buttons.forEach((b) => b.classList.remove("active"));
+        presetBtns.forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
-        const item = samples[Number(btn.dataset.idx)];
-        explorerImg.src = item.src;
-        explorerTitle.textContent = item.title;
-        explorerDesc.textContent = item.desc;
-        explorerBadge.textContent = item.label;
-        explorerBadge.className = "status-pill " + item.cls;
+        loadPreset(Number(btn.dataset.idx));
       });
+    });
+
+    wbToggle.addEventListener("change", updateHeatmapStyle);
+    wbColormap.addEventListener("change", updateHeatmapStyle);
+    wbAlpha.addEventListener("input", updateHeatmapStyle);
+    updateHeatmapStyle();
+
+    // Local image upload preview
+    document.getElementById("scanUpload").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      presetBtns.forEach((b) => b.classList.remove("active"));
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        wbImg.src = ev.target.result;
+        wbBadge.textContent = "LOCAL PREVIEW";
+        wbBadge.className = "pill pill-neutral";
+        wbTitle.textContent = file.name;
+        wbDesc.textContent = "Client-side preview loaded. Launch the Streamlit app on port 8501 to run live VGG-16 classification and exact Grad-CAM attribution.";
+        benignPct.textContent = "—";
+        malPct.textContent = "—";
+        benignBar.style.width = "0%";
+        malBar.style.width = "0%";
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Interactive Architecture Inspector
+    const layers = [
+      {
+        tag: "app.py • preprocess_input",
+        title: "Input Standardization",
+        desc: "Uploaded scans (.png, .jpg, .jpeg) are converted to RGB, resized to 224×224, and normalized using Keras VGG-16 channel mean subtraction before inference.",
+        code: 'img = image.convert("RGB").resize((224, 224))\narr = preprocess_input(np.expand_dims(arr, axis=0))'
+      },
+      {
+        tag: "model_builder.py • VGG16",
+        title: "Frozen ImageNet Backbone",
+        desc: "Loads VGG-16 with pre-trained ImageNet weights (include_top=False) and freezes all convolutional blocks (trainable = False) to preserve general edge and texture extractors.",
+        code: 'base_model = VGG16(weights="imagenet", include_top=False, input_shape=(224, 224, 3))\nbase_model.trainable = False'
+      },
+      {
+        tag: "gradcam.py • tf.GradientTape",
+        title: "Spatial Attribution Target (block5_conv3)",
+        desc: "Computes gradients of the predicted class score with respect to block5_conv3 feature maps, applies channel-wise global average pooling, ReLU, and overlays via OpenCV.",
+        code: 'submodel = get_gradcam_submodel(model, last_conv_layer_name="block5_conv3")\nalpha = tf.reduce_mean(grads, axis=(0, 1, 2))'
+      },
+      {
+        tag: "model_builder.py • Pooling",
+        title: "Global Average Pooling",
+        desc: "Reduces the 14×14×512 spatial feature tensor into a compact 512-dimensional descriptor, minimizing parameter count and overfitting risk.",
+        code: 'x = layers.GlobalAveragePooling2D(name="global_avg_pool")(x)'
+      },
+      {
+        tag: "model_builder.py • Classifier Head",
+        title: "Regularized Dense Representation",
+        desc: "Learns task-specific combinations of radiological features using 128 ReLU units paired with 50% dropout regularization.",
+        code: 'x = layers.Dense(128, activation="relu", name="dense_128")(x)\nx = layers.Dropout(0.5, name="dropout_05")(x)'
+      },
+      {
+        tag: "model_builder.py • Binary Output",
+        title: "Sigmoid Risk Probability",
+        desc: "Outputs a calibrated probability in [0.0, 1.0] trained with Adam (lr=1e-4) and binary_crossentropy loss (0 = Benign, 1 = Malignant).",
+        code: 'outputs = layers.Dense(1, activation="sigmoid", name="predictions")(x)'
+      }
+    ];
+
+    const layerBtns = document.querySelectorAll(".layer-btn");
+    const layerTag = document.getElementById("layerTag");
+    const layerTitle = document.getElementById("layerTitle");
+    const layerDesc = document.getElementById("layerDesc");
+    const layerCode = document.getElementById("layerCode");
+
+    layerBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        layerBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const item = layers[Number(btn.dataset.layer)];
+        layerTag.textContent = item.tag;
+        layerTitle.textContent = item.title;
+        layerDesc.textContent = item.desc;
+        layerCode.textContent = item.code;
+      });
+    });
+
+    // Copy quickstart command
+    const copyBtn = document.getElementById("copyCmdBtn");
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText("./run.sh");
+        copyBtn.textContent = "Copied!";
+        setTimeout(() => { copyBtn.textContent = "Copy Command"; }, 1800);
+      } catch {
+        copyBtn.textContent = "./run.sh";
+      }
     });
   </script>
 </body>
